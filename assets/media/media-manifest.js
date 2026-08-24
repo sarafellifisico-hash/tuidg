@@ -9,7 +9,7 @@
  * "merons--001": {
  *   type: "image",
  *   src: "library/meron-metalpha-final.png",
- *   alt: "Meron Metalpha and its Interaction Circles",
+ *   alt: "Metalpha Meron and its Interaction Circles",
  *   aspect: "16 / 10",
  *   fit: "contain"
  * },

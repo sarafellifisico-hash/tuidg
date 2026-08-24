@@ -69,7 +69,7 @@ window.TUIDG_MEDIA_CATALOG = [
     "id": "cyclic-interaction--003",
     "page": "cyclic-interaction",
     "kind": "animation",
-    "title": "Presentation 4.3.2 - Cyclic Interaction in the structure of Meron Metalpha"
+    "title": "Presentation 4.3.2 - Cyclic Interaction in the structure of Metalpha Meron"
   },
   {
     "id": "cyclic-interaction--004",
@@ -111,13 +111,13 @@ window.TUIDG_MEDIA_CATALOG = [
     "id": "meronic-structural-foundations--001",
     "page": "meronic-structural-foundations",
     "kind": "animation",
-    "title": "Animation 5.4.1 - The Meron Metalpha, the simplest Meron"
+    "title": "Animation 5.4.1 - The Metalpha Meron, the simplest Meron"
   },
   {
     "id": "meronic-structural-foundations--002",
     "page": "meronic-structural-foundations",
     "kind": "animation",
-    "title": "Animation 5.4.2 - The Meron Metalpha, Cuboctahedral form"
+    "title": "Animation 5.4.2 - The Metalpha Meron, Cuboctahedral form"
   },
   {
     "id": "meronic-structural-foundations--003",
@@ -153,7 +153,7 @@ window.TUIDG_MEDIA_CATALOG = [
     "id": "meronic-structural-foundations--008",
     "page": "meronic-structural-foundations",
     "kind": "animation",
-    "title": "Animation 6.4.1 - The Meron Metalpha (left), view of the cuboctahedron formed by the 12 Alpha Points and the view of its \"fields\" (right)"
+    "title": "Animation 6.4.1 - The Metalpha Meron (left), view of the cuboctahedron formed by the 12 Alpha Points and the view of its \"fields\" (right)"
   },
   {
     "id": "meronic-structural-foundations--009",
@@ -231,7 +231,7 @@ window.TUIDG_MEDIA_CATALOG = [
     "id": "merons--001",
     "page": "merons",
     "kind": "animation",
-    "title": "Animation 6 - The Geometric Structure of Meron Metalpha"
+    "title": "Animation 6 - The Geometric Structure of Metalpha Meron"
   },
   {
     "id": "rho-omega-levels--001",
@@ -261,7 +261,7 @@ window.TUIDG_MEDIA_CATALOG = [
     "id": "rotating-interaction--003",
     "page": "rotating-interaction",
     "kind": "animation",
-    "title": "Presentation 3.1.3 — One of the four Alpha Triads of the Meron Metalpha"
+    "title": "Presentation 3.1.3 — One of the four Alpha Triads of the Metalpha Meron"
   },
   {
     "id": "rotating-interaction--004",

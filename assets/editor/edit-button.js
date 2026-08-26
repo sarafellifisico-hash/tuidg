@@ -8,6 +8,12 @@
   const query = new URLSearchParams(location.search);
 
   if (query.get("edit") === "1") {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex, nofollow";
+    robots.dataset.tuidgEditorUi = "true";
+    document.head.appendChild(robots);
+
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
     stylesheet.href = new URL("visual-editor.css", editorBase).href;
@@ -28,6 +34,7 @@
   const button = document.createElement("a");
   button.className = "site-edit-button";
   button.href = editUrl.href;
+  button.rel = "nofollow";
   button.setAttribute("aria-label", "Editar esta página visualmente");
   button.setAttribute("title", "Editar esta página");
   button.innerHTML = `

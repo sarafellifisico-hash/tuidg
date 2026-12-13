@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #17202a;
+  --ink-soft: #475264;
+  --paper: #fbfaf6;
+  --paper-2: #f2efe7;
+  --navy: #0b2340;
+  --navy-2: #123a66;
+  --gold: #c29b3c;
+  --gold-soft: #eadfc0;
+  --line: #cbd0d5;
+  --blue-line: #d6e1ec;
+  --accent: #14517f;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #e9e6dd; color: var(--ink); font-family: "EB Garamond", Georgia, serif; }
+a { color: var(--accent); }
+button { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+
+.font-sans-thesis { font-family: "IBM Plex Sans", system-ui, sans-serif; }
+.font-mono-thesis { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.font-serif-thesis { font-family: "EB Garamond", Georgia, serif; }
+
+.thesis-body { line-height: 1.72; }
+.thesis-body p { margin: 0 0 1rem; }
+.small-caps { font-variant: small-caps; letter-spacing: .12em; }
+.gold-rule { height: 3px; background: var(--gold); }
+.thin-rule { height: 1px; background: var(--line); }
+.chapter-number { color: var(--accent); }
+.equation {
+  background: #f4f6f7;
+  border: 1px solid #dfe4e7;
+  border-left: 4px solid var(--navy);
+}
+.figure-frame { background: #fff; border: 1px solid #d9dee2; }
+.figure-frame img { display: block; width: 100%; height: auto; object-fit: cover; }
+.callout { background: #eef4f8; border-left: 4px solid var(--accent); }
+.cover-note { border: 1px solid rgba(255,255,255,.35); }
+.toc-link:hover { background: #f2efe7; }
+.toc-link:focus-visible, .top-link:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+table { border-collapse: collapse; }
+th { background: var(--navy); color: #fff; }
+td, th { border: 1px solid #cbd0d5; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f6f5f0; }
+@media (max-width: 640px) {
+  th, td { padding: .65rem .55rem !important; font-size: .92rem; }
+}

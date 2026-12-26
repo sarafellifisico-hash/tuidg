@@ -128,3 +128,39 @@
     font-size:43px;
   }
 }
+
+/* Homepage premise: responsive editorial text columns. */
+#theory.statement {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 2.5vw, 48px);
+}
+#theory.statement > div {
+  min-width: 0;
+}
+#theory .cms-body {
+  width: 100%;
+  max-width: none;
+  margin-top: clamp(28px, 3vw, 48px);
+  column-count: 3;
+  column-gap: clamp(24px, 3vw, 56px);
+  column-fill: balance;
+  overflow-wrap: break-word;
+  orphans: 3;
+  widows: 3;
+}
+#theory .cms-body > p {
+  max-width: none;
+  margin: 0 0 1.25em;
+}
+#theory.statement > aside {
+  width: min(100%, 520px);
+  justify-self: end;
+  align-self: start;
+}
+@media (max-width: 1024px) {
+  #theory .cms-body { column-count: 2; }
+}
+@media (max-width: 600px) {
+  #theory .cms-body { column-count: 1; }
+  #theory.statement > aside { justify-self: start; }
+}

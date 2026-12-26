@@ -16,12 +16,12 @@
 
     const stylesheet = document.createElement("link");
     stylesheet.rel = "stylesheet";
-    stylesheet.href = new URL("visual-editor.css", editorBase).href;
+    stylesheet.href = new URL("visual-editor.css?v=home-columns-20261226", editorBase).href;
     stylesheet.dataset.tuidgEditorUi = "true";
     document.head.appendChild(stylesheet);
 
     const editor = document.createElement("script");
-    editor.src = new URL("visual-editor.js", editorBase).href;
+    editor.src = new URL("visual-editor.js?v=home-columns-20261226", editorBase).href;
     editor.defer = true;
     editor.dataset.tuidgEditorUi = "true";
     document.body.appendChild(editor);

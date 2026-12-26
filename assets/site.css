@@ -129,38 +129,159 @@
   }
 }
 
-/* Homepage premise: responsive editorial text columns. */
+/* Homepage: independent, responsive column layouts chosen in the visual editor. */
+#theory, #principles, #start { --tuidg-columns: 3; }
+#author, .tuidg-user-section[data-tuidg-columns] { --tuidg-columns: 1; }
+:is(#theory, #principles, #start, #author, .tuidg-user-section)[data-tuidg-columns="1"] { --tuidg-columns: 1; }
+:is(#theory, #principles, #start, #author, .tuidg-user-section)[data-tuidg-columns="2"] { --tuidg-columns: 2; }
+:is(#theory, #principles, #start, #author, .tuidg-user-section)[data-tuidg-columns="3"] { --tuidg-columns: 3; }
+
+/* The Premise: continuous editorial text, with its title above. */
 #theory.statement {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 2.5vw, 48px);
 }
-#theory.statement > div {
-  min-width: 0;
-}
+#theory.statement > div { min-width: 0; }
 #theory .cms-body {
   width: 100%;
   max-width: none;
   margin-top: clamp(28px, 3vw, 48px);
-  column-count: 3;
+  column-count: var(--tuidg-columns);
   column-gap: clamp(24px, 3vw, 56px);
   column-fill: balance;
   overflow-wrap: break-word;
   orphans: 3;
   widows: 3;
 }
-#theory .cms-body > p {
-  max-width: none;
-  margin: 0 0 1.25em;
-}
+#theory .cms-body > p { max-width: none; margin: 0 0 1.25em; }
 #theory.statement > aside {
   width: min(100%, 520px);
   justify-self: end;
   align-self: start;
 }
+
+/* Logical Foundation: each principle stays intact as a card. */
+#principles .section-heading {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: clamp(32px, 4vw, 70px);
+}
+#principles .axiom-list {
+  display: grid;
+  grid-template-columns: repeat(var(--tuidg-columns), minmax(0, 1fr));
+  gap: 0;
+  border-left: 1px solid var(--line);
+}
+#principles .axiom-list article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 0;
+  gap: 14px;
+  padding: clamp(22px, 2.4vw, 40px);
+  border-right: 1px solid var(--line);
+}
+#principles .axiom-list article h3 {
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#principles .axiom-list article p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+/* Reading Path: the chapter cards reflow without splitting. */
+#start .chapter-grid {
+  grid-template-columns: repeat(var(--tuidg-columns), minmax(0, 1fr));
+}
+#start .chapter-grid > a {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* Author: single-column original composition, or full-width biography columns. */
+#author .cms-author-body {
+  column-count: var(--tuidg-columns);
+  column-gap: clamp(24px, 3vw, 56px);
+  column-fill: balance;
+  overflow-wrap: break-word;
+  orphans: 3;
+  widows: 3;
+}
+#author:is([data-tuidg-columns="2"], [data-tuidg-columns="3"]) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+#author:is([data-tuidg-columns="2"], [data-tuidg-columns="3"]) .author-symbol {
+  width: clamp(110px, 14vw, 210px);
+  font-size: clamp(38px, 5vw, 64px);
+}
+#author:is([data-tuidg-columns="2"], [data-tuidg-columns="3"]) > div:last-child { max-width: none; }
+#author:is([data-tuidg-columns="2"], [data-tuidg-columns="3"]) .cms-author-body { margin: 28px 0; }
+#author:is([data-tuidg-columns="2"], [data-tuidg-columns="3"]) .cms-author-body > p {
+  max-width: none;
+  margin: 0 0 1.25em;
+}
+
+/* Opening: keep the live Builder whole; distribute its introduction and information. */
+#top.hero-with-builder[data-tuidg-columns="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
+  gap: clamp(40px, 5vw, 70px);
+}
+#top.hero-with-builder[data-tuidg-columns="1"] .hero-copy { max-width: 980px; }
+#top.hero-with-builder[data-tuidg-columns="1"] .hero-builder { width: 100%; max-width: 1050px; margin: 0 auto; }
+@media (min-width: 1181px) {
+  #top.hero-with-builder[data-tuidg-columns="3"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, .78fr);
+    gap: 2.4vw;
+    min-height: auto;
+  }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-copy,
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-frame,
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-info { min-width: 0; }
+  #top.hero-with-builder[data-tuidg-columns="3"] h1 {
+    font-size: clamp(38px, 3.6vw, 75px) !important;
+    overflow-wrap: break-word;
+  }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-meta { gap: 16px; flex-wrap: wrap; }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder { display: contents; }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-frame,
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-info { z-index: 2; }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-info {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 0;
+  }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-info h2 { font-size: clamp(28px, 2.5vw, 48px); }
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-actions a,
+  #top.hero-with-builder[data-tuidg-columns="3"] .hero-builder-info a { max-width: 100%; white-space: normal; }
+}
+
+/* Also works for sections added later in the visual editor. */
+main .tuidg-user-section[data-tuidg-columns] {
+  column-count: var(--tuidg-columns);
+  column-gap: clamp(24px, 3vw, 56px);
+  column-fill: balance;
+  overflow-wrap: break-word;
+}
+main .tuidg-user-section[data-tuidg-columns] > :is(h1, h2) { column-span: all; }
+main .tuidg-user-section[data-tuidg-columns] > :is(figure, img, video, iframe, .tuidg-user-image, .tuidg-user-video) { break-inside: avoid; }
+
 @media (max-width: 1024px) {
-  #theory .cms-body { column-count: 2; }
+  :is(#theory, #principles, #start):not([data-tuidg-columns]),
+  :is(#theory, #principles, #start, #author, .tuidg-user-section)[data-tuidg-columns="3"] {
+    --tuidg-columns: 2;
+  }
 }
 @media (max-width: 600px) {
-  #theory .cms-body { column-count: 1; }
+  :is(#theory, #principles, #start, #author, .tuidg-user-section) {
+    --tuidg-columns: 1 !important;
+  }
   #theory.statement > aside { justify-self: start; }
+  #principles .axiom-list article { padding: 24px 18px; }
 }

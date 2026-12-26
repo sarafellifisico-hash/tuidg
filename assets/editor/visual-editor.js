@@ -74,9 +74,10 @@
       </div>
 
       <aside class="tuidg-editor-panel is-open" data-tuidg-editor-ui="true">
-        <div class="tuidg-editor-tabs" role="tablist">
+        <div class="tuidg-editor-tabs${state.pagePath === "index.html" ? " has-columns" : ""}" role="tablist">
           <button type="button" role="tab" aria-selected="true" data-tab="insert">Inserir</button>
           <button type="button" role="tab" aria-selected="false" data-tab="style">Formatar</button>
+          ${state.pagePath === "index.html" ? '<button type="button" role="tab" aria-selected="false" data-tab="columns">Colunas</button>' : ""}
         </div>
 
         <div class="tuidg-editor-pane is-active" data-pane="insert">
@@ -146,6 +147,13 @@
 
           <button type="button" class="tuidg-editor-danger" data-action="delete">Excluir item selecionado</button>
         </div>
+        ${state.pagePath === "index.html" ? `
+        <div class="tuidg-editor-pane" data-pane="columns">
+          <h3>Colunas por seção</h3>
+          <p class="tuidg-editor-columns-note">Escolha o número de colunas de cada seção. Em telas menores, elas se adaptam automaticamente.</p>
+          <div data-home-column-list></div>
+          <p class="tuidg-editor-columns-note">Use <strong>Visualizar</strong> para conferir sem o painel e <strong>Publicar</strong> para salvar no site.</p>
+        </div>` : ""}
       </aside>
 
       <div class="tuidg-editor-float" data-tuidg-editor-ui="true">
@@ -218,6 +226,8 @@
     window.addEventListener("beforeunload", handleBeforeUnload);
 
     $$('[data-tab]').forEach((button) => button.addEventListener("click", () => switchTab(button.dataset.tab)));
+    const columnList = $("[data-home-column-list]");
+    if (columnList) columnList.addEventListener("click", handleHomeColumnClick);
     $$('[data-insert]').forEach((button) => button.addEventListener("click", () => insertContent(button.dataset.insert)));
     $$('[data-align]').forEach((button) => button.addEventListener("click", () => applyStyle("textAlign", button.dataset.align)));
     $$('[data-style="fontSize"]').forEach((input) => input.addEventListener("input", () => applyStyle("fontSize", `${input.value}px`, false)));
@@ -318,6 +328,67 @@
     event.returnValue = "";
   }
 
+  const HOME_COLUMN_SECTIONS = {
+    top: { label: "Abertura / Meronic Builder", detail: "Introdução, simulador e descrição", initial: 2 },
+    theory: { label: "01 / The Premise", detail: "Texto contínuo", initial: 3 },
+    principles: { label: "02 / Logical Foundation", detail: "Princípios em cartões", initial: 3 },
+    start: { label: "03 / Reading Path", detail: "Capítulos em cartões", initial: 3 },
+    author: { label: "05 / The Author", detail: "Texto biográfico", initial: 1 },
+  };
+
+  function homeColumnSections() {
+    if (state.pagePath !== "index.html") return [];
+    return $$("main > section, main .tuidg-user-section");
+  }
+
+  function homeColumnInfo(section) {
+    if (Object.prototype.hasOwnProperty.call(HOME_COLUMN_SECTIONS, section.id)) return HOME_COLUMN_SECTIONS[section.id];
+    const heading = $("h1,h2,h3", section);
+    return { label: heading?.textContent.trim() || "Nova seção", detail: "Conteúdo da seção", initial: 1 };
+  }
+
+  function selectedHomeColumns(section) {
+    const n = Number(section.dataset.tuidgColumns);
+    return [1, 2, 3].includes(n) ? n : homeColumnInfo(section).initial;
+  }
+
+  function renderHomeColumnControls() {
+    const list = $("[data-home-column-list]");
+    if (!list) return;
+    list.innerHTML = homeColumnSections().map((section, index) => {
+      const info = homeColumnInfo(section);
+      const selected = selectedHomeColumns(section);
+      return `<div class="tuidg-editor-column-card">
+        <div class="tuidg-editor-column-name">${escapeHtml(info.label)}</div>
+        <div class="tuidg-editor-column-detail">${escapeHtml(info.detail)}</div>
+        <div class="tuidg-editor-column-options" role="group" aria-label="${escapeHtml(info.label)}">
+          ${[1, 2, 3].map((n) => `<button type="button" data-home-column-index="${index}" data-home-columns="${n}" aria-pressed="${selected === n}" aria-label="${n} ${n === 1 ? "coluna" : "colunas"} — ${escapeHtml(info.label)}">
+            <span class="tuidg-editor-column-icon" aria-hidden="true">${"<i></i>".repeat(n)}</span><span>${n}</span>
+          </button>`).join("")}
+        </div>
+      </div>`;
+    }).join("") || '<p class="tuidg-editor-columns-note">Nenhuma seção disponível.</p>';
+  }
+
+  function handleHomeColumnClick(event) {
+    const button = event.target.closest("[data-home-columns]");
+    if (!button) return;
+    const section = homeColumnSections()[Number(button.dataset.homeColumnIndex)];
+    const columns = Number(button.dataset.homeColumns);
+    if (!section || ![1, 2, 3].includes(columns)) return;
+    if (selectedHomeColumns(section) !== columns) {
+      finishTextEditing();
+      section.dataset.tuidgColumns = String(columns);
+      markDirty();
+      pushHistory();
+      updateSelectionUi();
+      renderHomeColumnControls();
+      const replacement = $("[data-home-column-index='" + button.dataset.homeColumnIndex + "'][data-home-columns='" + columns + "']");
+      if (replacement) replacement.focus({ preventScroll: true });
+    }
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function markEditable() {
     $$(".tuidg-editable").forEach((element) => {
       element.classList.remove("tuidg-editable", "tuidg-selected", "tuidg-text-editing");
@@ -375,6 +446,7 @@
       element.classList.add("tuidg-editable");
       element.dataset.tuidgEditable = "true";
     });
+    renderHomeColumnControls();
   }
 
   function isTextElement(element) {
@@ -756,6 +828,7 @@
   function switchTab(tab) {
     $$('[data-tab]').forEach((button) => button.setAttribute("aria-selected", String(button.dataset.tab === tab)));
     $$('[data-pane]').forEach((pane) => pane.classList.toggle("is-active", pane.dataset.pane === tab));
+    if (tab === "columns") renderHomeColumnControls();
   }
 
   function togglePreview() {
